@@ -9,32 +9,42 @@ public class Loginpage {
 
 
 	private Elementutils utils;
+	private By signinbutton=By.xpath("//button[contains(text(),'Sign In')]");
+    private By LoginLogo = By.xpath("//span[contains(text(),'C')][1]");
+	private By Mobilenumber = By.xpath("//input[@type='tel']");
+	private By Name = By.xpath("//input[@name='fullName']");
+	private By sendonetimepasscodebutton= By.xpath("//button[contains(text(),'Send One-Time Passcode')]");
+	private By otpfield=By.xpath("//input[@name='otp']");
+	private By learnerportal=By.xpath("//h1[contains(text(),'Learner Portal')]");
 
-	private By LoginLogo = By.xpath("//*[@class='login_logo']");
-	private By Username = By.id("user-name");
-	private By Password = By.id("password");
-	private By LoginBtn= By.id("login-button");
-	private By Dashboard=By.xpath("//*[@class='header_secondary_containerr']");
 
 	public Loginpage( WebDriver driver) {
 			this.utils= new Elementutils(driver);
 	}
-	public boolean isLoginpageDisplayed() {
-		return utils.isDisplayed(LoginLogo);
-	}
+	
 
-	public void EnterUsername(String username) {
-		utils.sendKeys(Username, username);
+	public void enterMobilenumber(String mobilenumber) {
+		utils.sendKeys(Mobilenumber, mobilenumber);
 	}
-		public void EnterPassword(String password) {
-			utils.sendKeys(Password, password);
+		public void EnterName(String name) {
+			utils.sendKeys(Name, name);
 		}
-		public void ClickLogin() {
-			utils.click(LoginBtn);
+		public void clicksendonetimepasscodebutton() {
+			utils.click(sendonetimepasscodebutton);
 		}
 
-		public boolean IsDashboardDisplayed() {
-			return utils.isDisplayed(Dashboard);
+		public boolean sendopt() {
+			return utils.isDisplayed(otpfield);
 		}
+		public void clicksigninbutton() {
+			utils.click(signinbutton);
+		}
+		public boolean displaylearner() {
+			return utils.isDisplayed(learnerportal);
+		}
+		public boolean displaylogo() {
+			return utils.isDisplayed(LoginLogo);
+		}
+
 	}
 

@@ -1,12 +1,36 @@
-Feature: Saucedemo login
+Feature: learner panel sign In 
 
-Scenario Outline: verify the login with valid details
-Given User is on login page 
-And User enters the "<username>" of user 
-And User enters the "<password>" of password 
-When User clicks the sign-in button 
-Then User will navigate to the dashboard with "<result>"
+Background:
+Given user is on the Corzaar learner sign in page
+
+Scenario: Verify learner sign In page
+Then learner sign in page should be displayed 
+
+Scenario Outline: verify mobile number validation
+When user enter mobile numbers "<MobileNumber>"
+And user clicks the one time passcode button
+Then user should see mobile validation "<ExpectedResult>"
 
 Examples:
-|username|password|result|
-|standard_user|secret_sauce|valid|
+|MobileNumber             |ExpectedResult|
+|98765432                 |valid         |
+|123456789                | valid        |
+|123456789012345          | valid        |
+|123456                   | Invalid      |
+|ABCDRESZCHUI             | Invalid      |
+|!@#$%^&                  | Invalid      |
+
+Scenario Outline: verify name field validation 
+When user enters valid mobilenumber "<MobileNumber>"
+And User clicks onetime passcode button
+And user enter name "<Name>"
+Then User should see name validation "<Expectedresult>"
+
+Examples:
+|MobileNumber        | Name       | ExpectedResult   |
+|9876543210          |priya       |  valid           |
+|9876543210          |123456      |  Invalid         |
+|9876543210          |!@#$%       |  Invalid         |
+|9080479635          |            |  valid           |
+
+
