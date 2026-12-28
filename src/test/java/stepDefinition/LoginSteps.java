@@ -19,38 +19,75 @@ public void user_is_on_the_corzaar_learner_sign_in_page() {
 }
 @Then("learner sign in page should be displayed")
 public void learner_sign_in_page_should_be_displayed() {
-   Assert.assertTrue(page.displaylearner(),"Login page is not displayed");
+    Assert.assertTrue(page.displaylearner(),"Learner sign in page is not displayed");
+}
+//Scenario Outline: verify mobile number and name field validation
+//When user enters mobile numbers "<MobileNumber>"
+//And user enters names "<Name>"
+//And user click sendone timepasscode buttons
+//Then user should see OTP page validation "<ExpectedResult>"
+//
+//Examples:
+//|MobileNumber           | Name          |ExpectedResult|
+//|123456                 | !@#$%^&       | Invalid      |
+//|ABCDRESZCHUI           | 1234567       | Invalid      |
+//|!@#$%^&                |123456789098765| Invalid      |
+//|98765432               | Priya         |  valid       |
+//|123456789              |  kathir       |  valid       |
+//|123456789012345        | Ramkumar      |  valid       |
+//|9080479635             | Rahul Sharma  |  Valid       |
+
+//@When("user enters mobile numbers {string}")
+//public void user_enters_mobile_numbers(String mobileNumber) {
+//  page.enterMobilenumber(mobileNumber);
+//}
+//
+//@When("user enters names {string}")
+//public void user_enters_names(String name) {
+//   page.EnterName(name);
+//}
+//
+//@When("user click sendone timepasscode buttons")
+//public void user_click_sendone_timepasscode_buttons() {
+//  page.clicksendonetimepasscodebutton();
+//}
+//
+//@Then("user should see OTP page validation {string}")
+//public void user_should_see_otp_page_validation(String expectedResult) {
+//    if (expectedResult.trim().equalsIgnoreCase("Valid")) {
+//        Assert.assertTrue(page.isdisplayedOtpfield());
+//    } else {
+//        Assert.assertTrue(page.displaymobilevalidation());
+//    }
+//}
+
+@When("user enters mobile number {string}")
+public void user_enters_mobile_number(String mobileNumber) {
+    page.enterMobilenumber(mobileNumber);
 }
 
-@When("user enter mobile numbers {string}")
-public void user_enter_mobile_numbers(String string) {
-   page.enterMobilenumber(string);
-}
-@When("user clicks the one time passcode button")
-public void user_clicks_the_one_time_passcode_button() {
-   page.clicksendonetimepasscodebutton();
-}
-@Then("user should see mobile validation {string}")
-public void user_should_see_mobile_validation(String string) {
-   Assert.assertTrue(page.sendopt(),"OTP field is not displayed");
+@When("user enters name {string}")
+public void user_enters_name(String name) {
+    page.EnterName(name);
 }
 
-@When("user enters valid mobilenumber {string}")
-public void user_enters_valid_mobile_number(String string) {
-  page.enterMobilenumber(string); 
+@When("user click sendone timepasscode button")
+public void user_click_sendone_timepasscode_button() {
+    page.clicksendonetimepasscodebutton();
 }
-@When("User clicks onetime passcode button")
-public void user_clicks_onetime_passcode_button() {
-   page.clicksendonetimepasscodebutton();
-}
-@When("user enter name {string}")
-public void user_enter_name(String string) {
-   page.EnterName(string);
-   page.clicksendonetimepasscodebutton();
-}
-@Then("User should see name validation {string}")
-public void user_should_see_name_validation(String string) {
-	   Assert.assertTrue(page.sendopt(),"OTP field is not displayed");
 
+@When("user enter OTP in field {string}")
+public void user_enter_otp_in_field(String otp) {
+    page.sendopt(otp);
+}
+
+@When("user click verify & enter learning space button")
+public void user_click_verify_enter_learning_space_button() {
+    page.clickverifybutton();
+}
+
+@Then("learner successfully navigate to my learning space")
+public void learner_successfully_navigate_to_my_learning_space() {
+Assert.assertTrue(page.isdisplayedlearningspace(), "My learning space is not displayed");
 }
 }

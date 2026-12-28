@@ -16,7 +16,9 @@ public class Loginpage {
 	private By sendonetimepasscodebutton= By.xpath("//button[contains(text(),'Send One-Time Passcode')]");
 	private By otpfield=By.xpath("//input[@name='otp']");
 	private By learnerportal=By.xpath("//h1[contains(text(),'Learner Portal')]");
-
+	private By mobilevalidation=By.xpath("//p[contains(text(),'Enter a valid 10-digit mobile number')]");
+	private By verifybutton=By.xpath("//button[contains(text(),'Verify & Enter Learning Space')]");
+	private By mylerningspace=By.xpath("//h1[contains(text(),'My Learning Space')]");
 
 	public Loginpage( WebDriver driver) {
 			this.utils= new Elementutils(driver);
@@ -33,7 +35,7 @@ public class Loginpage {
 			utils.click(sendonetimepasscodebutton);
 		}
 
-		public boolean sendopt() {
+		public boolean isdisplayedOtpfield() {
 			return utils.isDisplayed(otpfield);
 		}
 		public void clicksigninbutton() {
@@ -45,6 +47,18 @@ public class Loginpage {
 		public boolean displaylogo() {
 			return utils.isDisplayed(LoginLogo);
 		}
-
+		public boolean displaymobilevalidation() {
+			return utils.isDisplayed(mobilevalidation);
+		}
+		
+		public void sendopt(String otp) {
+			 utils.sendKeys(otpfield,otp);
+		}
+		public void clickverifybutton() {
+			utils.click(verifybutton);
+		}
+		public boolean isdisplayedlearningspace() {
+			return utils.isDisplayed(mylerningspace);
+		}
 	}
 
